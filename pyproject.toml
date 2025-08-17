@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "CoreRobot"
+version = "0.1.0"
+description = "A brief description of your project"
+readme = "README.md"
+authors = [{name = "Khanh Tran", email = "huykhanhtran888@gmail.com"}]
+license = {text = "MIT"}
+keywords = ["python", "package", "example"]
+dependencies = [
+    "requests>=2.28.0",
+    "click>=8.0.0",
+]
+requires-python = ">=3.8"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "black>=22.0.0",
+    "flake8>=4.0.0",
+    "mypy>=0.950",
+]
+test = [
+    "pytest>=7.0.0",
+    "pytest-cov>=3.0.0",
+]
+
+[project.scripts]
+my-cli = "my_package.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-dir]
+"" = "src"
